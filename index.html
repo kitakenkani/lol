@@ -1,0 +1,231 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAYHEM / COMP LAB v3</title><style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#141d28;--line:#2a3948;--text:#e8edf2;--muted:#a1b0be;--gold:#e2ba75;--teal:#5ad6bc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:.06em;margin:0;color:var(--gold);line-height:1.1}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0}.muted,small{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.19em;color:var(--teal);font-weight:700}.layout{display:grid;grid-template-columns:minmax(300px, .9fr) minmax(420px,1.4fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:#0c141e;padding:8px 11px}button{cursor:pointer}button:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:2px solid var(--teal)}button.primary{background:var(--teal);color:#071c19;border:0;font-weight:800}button:disabled{opacity:.45;cursor:default}input[type=search]{width:100%;margin:10px 0}input[type=range]{width:100%;accent-color:var(--teal)}.filter{display:flex;flex-wrap:wrap;gap:5px}.filter button{font-size:11px;padding:5px 8px}.filter .active{border-color:var(--gold);color:var(--gold)}.list{height:360px;overflow:auto;margin-top:10px;padding-right:3px}.champ{display:flex;width:100%;justify-content:space-between;text-align:left;margin:3px 0;align-items:center;gap:8px;padding:7px 9px}.champ.selected{border-color:var(--teal);background:#16302e}.champ .sub{font-size:11px;color:var(--muted)}.pct{font-variant-numeric:tabular-nums;color:var(--teal);white-space:nowrap}.pool{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{display:inline-flex;align-items:center;gap:4px;background:#0e1721;border:1px solid var(--line);border-radius:6px;padding:3px 5px 3px 8px}.chip.locked{border-color:var(--gold)}.chip button{border:0;background:transparent;padding:3px 5px;font-size:11px}.chip .lockon{color:var(--gold)}.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.slot{background:#0e1721;border:1px solid var(--line);border-top:3px solid var(--r);border-radius:7px;padding:9px 7px;min-height:112px;overflow-wrap:anywhere}.slot .role{font-size:10px;color:var(--r);font-weight:700}.slot strong{display:block;margin:6px 0;line-height:1.25}.slot .fit{font-size:11px;color:var(--muted)}.score{font-size:32px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}.metrics{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0}.metrics b{font-size:21px;display:block}.warning{color:#ffd29b;background:#2b2118;border:1px solid #745534;border-radius:6px;padding:8px 10px;margin:8px 0}.alternative{border-top:1px solid var(--line);padding:11px 0;cursor:pointer}.altrow{display:flex;justify-content:space-between;gap:10px}.tag{color:var(--teal);font-size:11px}details{margin-top:10px}summary{cursor:pointer;color:var(--muted)}a{color:var(--teal)}.empty{padding:35px 10px;text-align:center;color:var(--muted)}.bar{height:5px;border-radius:3px;background:#25313e;margin:7px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--r)}.foot{font-size:12px;color:var(--muted)}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.count{color:var(--teal);font-weight:700}textarea{width:100%;resize:vertical;margin:6px 0}label{display:block}.smallbtn{font-size:12px} @media(max-width:850px){main{padding:12px}.layout{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.list{height:230px}.team{gap:4px}.slot{padding:7px 4px;font-size:12px}.slot .role{font-size:9px}}.composition{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.rolecount{border:1px solid var(--line);border-left:3px solid var(--r);border-radius:6px;padding:5px 8px;background:#0e1721;font-size:12px}.rolecount.zero{opacity:.48}.formation{border:1px solid var(--line);background:linear-gradient(180deg,#1c2029,#101b24 48%,#101922);padding:10px;border-radius:9px;margin:10px 0}.formation .enemy{text-align:center;color:#e0a6a6;font-size:11px;letter-spacing:.15em;margin:0 0 10px}.lineup{display:grid;grid-template-columns:65px minmax(0,1fr);gap:8px;align-items:center;margin:7px 0}.lineup+.lineup{border-top:1px dashed #35424e;padding-top:8px}.lineup-label{font-size:11px;color:var(--muted)}.lineup-slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.lineup .slot{flex:1 1 86px;max-width:170px;min-width:0;min-height:83px}.lineup .slot strong{margin:4px 0}.lineup .absent{color:var(--muted);font-size:11px;padding:9px 0;text-align:center}.altroles{font-size:11px;color:var(--muted);margin-top:3px}.score-explain{font-size:11px;color:var(--muted)} @media(max-width:480px){.lineup{grid-template-columns:1fr;gap:3px}.lineup .slot{flex-basis:70px}.lineup-label{text-align:center}} </style></head><body><main><header><div><div class="eyebrow">LEAGUE OF LEGENDS / ARAM: MAYHEM</div><h1>COMP LAB</h1><div class="muted">メイヘム 編成最適化ツール v3 · 実測統計＋可変ロール編成</div></div><div class="muted"><span id="datasetLabel">PATCH 26.23 · 2026-12-04<br>173 CHAMPIONS / 204,530 GAMES</span></div></header><div class="layout"><section><div class="panel"><div class="topline"><h2>01　候補を選ぶ</h2><span id="count" class="count">0 体</span></div><div class="muted">味方の手持ちと交換可能なベンチをすべて選択。</div><input id="search" type="search" placeholder="日本語・英語で検索（Enterで追加）" autocomplete="off"><div id="filters" class="filter"></div><div id="list" class="list"></div><details><summary>名前をまとめて入力する</summary><textarea id="bulk" rows="3" placeholder="レル、シン・ジャオ、ソナ、ケイル、ジンクス"></textarea><button id="bulkadd">一括追加</button><div id="bulkmsg" class="muted"></div></details></div><div class="panel"><div class="row"><h2>02　候補プール</h2><div><button id="demo" class="smallbtn">サンプル</button> <button id="demofront" class="smallbtn">タンクなし例</button> <button id="reset" class="smallbtn">全解除</button></div></div><div class="muted">「固定」で必ず編成に入れる。×で候補を削除。</div><div id="pool" class="pool"></div></div><div class="panel"><h2>03　評価の重み</h2><div class="row"><span>編成・適性 <b id="roleweight">35%</b></span><span>実測ベース指標 <b id="winweight">65%</b></span></div><input type="range" id="weight" min="0" max="100" step="5" value="35" aria-label="ロール適性の重み"><div class="row"><button data-weight="35" class="smallbtn">標準</button><button data-weight="70" class="smallbtn">配置重視</button><button data-weight="0" class="smallbtn">統計指標のみ</button></div></div><div class="panel"><h2>データ更新</h2><div class="foot">新しいパッチのJSONを取り込み可能（既存173体を含む場合）。自動通信は行わない。別添の更新スクリプトを使用するか、現行スナップショットで利用してね。</div><input type="file" id="importData" accept=".json,application/json" style="max-width:100%;margin:8px 0"><button id="exportData">現在のデータを書き出す</button><p id="dataMsg" class="foot"></p></div></section><section><div class="panel" id="results" aria-live="polite"></div><div class="panel foot"><h2>評価方法とデータ</h2><p>標準：役割適性・機能充足度35%、実測ベース指標65%（個別勝率50%、公式クラス構成35%、ペア15%の内訳）。スコアは勝利確率ではない。個別は1,000試合、ペアは300試合相当を中立方向に縮小。ペアは個別勝率からの加算基準との差を±12ptに制限し、10ペア全体で平均する。未取得ペアは中立。クラス編成の実測は50%方向に30%縮小、未公開は人数別勝率の偏差を0.6倍して加算する近似。配点・補正式は未校正の独自モデル。サンプル数は一部を除き掲載ピック率からの概算。</p><p>出典：<a href="https://mayhemmeta.com/" target="_blank" rel="noopener">Mayhem:Meta</a> / <a href="https://mayhemmeta.com/classes" target="_blank" rel="noopener">公式クラス別編成統計</a>。初期ペアデータはケイル、グウェン、ソナ、レル、タリックの公開上位・下位各5件のみ（全ペアではない）。JSON更新後は収録範囲が変わる。編成・個別・ペアは重複した観測情報であり因果効果ではない。配置は基本位置の目安。敵編成、ビルド、オーグメント、熟練度は未反映。</p></div></section></div></main><script>
+const RAW=`Kayle|ケイル|58.00|3:100,4:75,2:45
+Gwen|グウェン|57.55|3:66,1:86
+Xin Zhao|シン・ジャオ|56.50|1:100,0:88
+Bel'Veth|ベル＝ヴェス|56.50|4:65,1:62
+Nilah|ニーラ|56.31|4:72,1:60
+Master Yi|マスター・イー|55.86|4:60
+Fiora|フィオラ|55.81|4:65,1:70
+Zaahen|ザーヘン|55.55|1:98,0:76
+Sona|ソナ|54.76|2:100
+Shyvana|シヴァーナ|54.57|1:94,3:66,0:62
+Sett|セト|54.39|0:98,1:88
+Lillia|リリア|54.21|3:72,1:78
+Kassadin|カサディン|54.18|3:60
+Rell|レル|54.17|0:100,1:74,2:72
+Taric|タリック|53.97|1:96,2:94,0:75
+Ryze|ライズ|53.85|3:98
+Rengar|レンガー|53.82|4:58,1:60
+Viego|ヴィエゴ|53.82|4:62,1:64
+Janna|ジャンナ|53.66|2:98
+Tryndamere|トリンダメア|53.58|4:62,1:58
+Ekko|エコー|53.57|3:60,1:48
+Ahri|アーリ|53.38|3:94
+Galio|ガリオ|53.23|0:92,1:80,3:68
+Poppy|ポッピー|53.18|0:96,1:80,2:65
+Ambessa|アンベッサ|53.03|1:92,4:60
+Dr. Mundo|ドクター・ムンド|52.80|0:90,1:80
+Viktor|ビクター|52.79|3:96
+Yuumi|ユーミ|52.77|2:94
+Twisted Fate|ツイステッド・フェイト|52.69|3:88,4:68,2:50
+Tahm Kench|タム・ケンチ|52.50|0:88,1:80,2:72
+Yunara|ユナラ|52.45|4:100
+Yasuo|ヤスオ|52.32|4:70,1:62
+Alistar|アリスター|52.30|0:94,1:74,2:70
+Rek'Sai|レク＝サイ|52.13|1:88,0:70
+Annie|アニー|52.10|3:84,2:60
+Trundle|トランドル|52.07|1:90,0:84
+Gangplank|ガングプランク|52.05|4:73
+Teemo|ティーモ|51.94|3:82,4:58
+Graves|グレイブス|51.91|4:86,1:65
+Ivern|アイバーン|51.78|2:88
+Volibear|ボリベア|51.72|0:86,1:88,3:50
+Milio|ミリオ|51.70|2:96
+Draven|ドレイヴン|51.65|4:88
+Xayah|ザヤ|51.58|4:96
+Aphelios|アフェリオス|51.53|4:98
+Renata Glasc|レナータ・グラスク|51.49|2:92
+Nami|ナミ|51.47|2:90
+Aurelion Sol|オレリオン・ソル|51.44|3:92
+Leona|レオナ|51.29|0:84,1:74
+Aurora|オーロラ|51.29|3:90
+Kled|クレッド|51.29|1:86,0:76
+Vladimir|ブラッドミア|51.09|3:78,1:55
+Syndra|シンドラ|51.04|3:86
+Morgana|モルガナ|51.04|2:82,3:76
+Evelynn|イブリン|50.97|3:56
+Briar|ブライアー|50.93|1:76,4:62
+Sivir|シヴィア|50.93|4:92,2:45
+Vayne|ヴェイン|50.90|4:94
+Pantheon|パンテオン|50.87|1:84,4:62
+Shen|シェン|50.76|0:82,1:80,2:75
+Maokai|マオカイ|50.75|0:80,1:72,3:58
+Heimerdinger|ハイマーディンガー|50.73|3:80
+Talon|タロン|50.71|4:54
+Kalista|カリスタ|50.70|4:82
+Azir|アジール|50.67|3:80
+Wukong|ウーコン|50.62|1:82,0:70
+Corki|コーキ|50.61|4:84
+Thresh|スレッシュ|50.61|1:80,0:80,2:80
+Hwei|フェイ|50.56|3:80,2:60
+Jax|ジャックス|50.54|1:78,4:65
+Jinx|ジンクス|50.48|4:90
+Kayn|ケイン|50.37|1:78,4:60
+Zed|ゼド|50.37|4:54
+Fizz|フィズ|50.36|3:56
+Rumble|ランブル|50.35|3:76,1:65
+Smolder|スモルダー|50.27|4:80
+Sion|サイオン|50.24|0:80,1:70
+Yone|ヨネ|50.21|4:68,1:62
+Soraka|ソラカ|50.17|2:84
+Seraphine|セラフィーン|50.17|2:86,3:78
+Caitlyn|ケイトリン|50.15|4:80
+Malzahar|マルザハール|50.15|3:80,2:58
+Bard|バード|50.08|2:76,1:55
+Camille|カミール|50.05|1:76,4:65
+Darius|ダリウス|50.00|1:78,0:78
+Zyra|ザイラ|49.98|3:80,2:62
+Vel'Koz|ヴェル＝コズ|49.94|3:80
+Veigar|ベイガー|49.93|3:80,2:50
+Singed|シンジド|49.93|1:76,0:78,3:56
+Nautilus|ノーチラス|49.92|0:80,1:72
+Twitch|トゥイッチ|49.88|4:80,3:62
+Swain|スウェイン|49.73|3:76,1:78,0:60
+Nasus|ナサス|49.71|1:76,0:72,3:56
+Samira|サミーラ|49.69|4:72
+Olaf|オラフ|49.66|1:76,0:70
+Zeri|ゼリ|49.50|4:80
+Taliyah|タリヤ|49.50|3:80
+Jhin|ジン|49.50|4:78
+Sylas|サイラス|49.47|1:75,3:65
+Kog'Maw|コグ＝マウ|49.42|4:80,3:66
+Zilean|ジリアン|49.38|2:80,3:64
+Katarina|カタリナ|49.38|3:58,4:56
+Tristana|トリスターナ|49.37|4:80
+Orianna|オリアナ|49.35|3:80,2:72
+Vi|ヴァイ|49.35|1:76,0:70
+Miss Fortune|ミス・フォーチュン|49.32|4:80,3:55
+Xerath|ゼラス|49.31|3:80
+Vex|ヴェックス|49.30|3:78
+Gragas|グラガス|49.26|1:76,0:78,3:72
+Quinn|クイン|49.25|4:74
+Amumu|アムム|49.19|0:80,1:70,3:58
+Ornn|オーン|49.13|0:80,1:72
+Varus|ヴァルス|49.06|4:80,3:78
+Irelia|イレリア|49.05|1:72,4:62
+Rammus|ラムス|48.89|0:80,1:65
+Brand|ブランド|48.89|3:80
+Nocturne|ノクターン|48.87|4:58,1:65
+Lissandra|リサンドラ|48.85|3:78,2:60
+Lucian|ルシアン|48.78|4:80
+Mel|メル|48.69|3:80
+Rakan|ラカン|48.64|1:70,2:78,0:55
+Lux|ラックス|48.56|3:80,2:72
+Karthus|カーサス|48.52|3:78
+Kindred|キンドレッド|48.48|4:78,2:55
+Ziggs|ジグス|48.44|3:80
+Warwick|ワーウィック|48.38|1:76,0:72
+Pyke|パイク|48.31|2:55,4:54
+Riven|リヴェン|48.26|1:72,4:65
+Skarner|スカーナー|48.25|0:80,1:72
+Lulu|ルル|48.19|2:80
+Senna|セナ|48.18|2:78,4:78
+Elise|エリス|48.15|3:62
+Karma|カルマ|47.97|2:80,3:72
+Sejuani|セジュアニ|47.93|0:80,1:72
+Diana|ダイアナ|47.90|1:72,3:65
+Akshan|アクシャン|47.81|4:76
+Kha'Zix|カ＝ジックス|47.76|4:54
+Hecarim|ヘカリム|47.64|1:74,0:70
+Gnar|ナー|47.64|1:76,0:65,4:56
+Braum|ブラウム|47.61|1:78,0:74,2:80
+Shaco|シャコ|47.47|3:60,4:52,2:45
+Zac|ザック|47.46|0:80,1:72
+Zoe|ゾーイ|47.44|3:78
+Illaoi|イラオイ|47.32|1:76,0:72
+Mordekaiser|モルデカイザー|47.29|1:76,0:72,3:65
+Udyr|ウディア|47.29|1:76,0:78,3:62
+Renekton|レネクトン|47.21|1:76,0:70
+Fiddlesticks|フィドルスティックス|47.21|3:70
+Jayce|ジェイス|47.17|4:76,1:55
+Cho'Gath|チョ＝ガス|47.17|0:80,1:72,3:65
+Malphite|マルファイト|47.08|0:80,3:65
+Kai'Sa|カイ＝サ|47.00|4:80,3:74
+Cassiopeia|カシオペア|46.84|3:80
+Ezreal|エズリアル|46.82|4:78,3:62
+Nidalee|ニダリー|46.76|3:74,2:48
+Qiyana|キヤナ|46.37|4:54
+Locke|ロック|46.09|3:55
+Akali|アカリ|46.03|3:55
+Naafiri|ナフィーリ|45.99|4:54
+Neeko|ニーコ|45.84|3:76,2:60
+Anivia|アニビア|45.68|3:80
+Urgot|アーゴット|45.56|1:76,0:70,4:65
+Blitzcrank|ブリッツクランク|45.53|0:72,2:65,1:68
+Yorick|ヨリック|45.51|1:72,4:60
+Nunu & Willump|ヌヌ＆ウィルンプ|45.49|0:78,3:60
+Jarvan IV|ジャーヴァンⅣ|45.45|1:76,0:74
+Ashe|アッシュ|45.26|4:78,2:70
+Kennen|ケネン|45.21|3:75
+Aatrox|エイトロックス|45.16|1:76,0:72
+LeBlanc|ルブラン|45.02|3:58
+Garen|ガレン|44.65|1:76,0:72
+Lee Sin|リー・シン|44.21|1:72,2:55
+K'Sante|カ・サンテ|43.58|0:78,1:72`;
+const ROLES=['メインフロント','サブフロント','ユーティリティ','APキャリー','ADキャリー'];const COLORS=['#80b6df','#e7ad66','#5ad6bc','#c29af2','#f2939e'];
+const CH=RAW.trim().split('\n').map((l,i)=>{const [en,ja,wr,fs]=l.split('|');const fit=[0,0,0,0,0];fs.split(',').forEach(p=>{const [r,v]=p.split(':').map(Number);fit[r]=v});return{id:i,en,ja,wr:+wr,fit,primary:fit.indexOf(Math.max(...fit))}});
+// Count states use base 6: five roles, each with 0..5 members.
+const POW=[1,6,36,216,1296];
+const STATES=[];const STATE=new Map();
+function makeStates(counts=[],left=5){if(counts.length===5){const n=counts.reduce((a,b)=>a+b,0),key=counts.reduce((a,b,i)=>a+b*POW[i],0);const st={key,counts,n};STATES.push(st);STATE.set(key,st);return}for(let j=0;j<=left;j++)makeStates([...counts,j],left-j)}makeStates();STATES.sort((a,b)=>a.n-b.n||a.key-b.key);
+function eligible(c,r){return r===c.primary||c.fit[r]>=65}
+function coverage(counts){const [m,s,u,ap,ad]=counts;const front=m+.8*s;const supportHelp=front>0&&front<1.8&&u>1?.15:0;return 40*Math.min(1,(front+supportHelp)/1.8)+10*Math.min(1,s+.4*Math.max(0,m-1))+20*Math.min(1,u)+15*Math.min(1,ap)+15*Math.min(1,ad)}
+function winIndex(c){return Math.max(0,Math.min(100,50+5*(c.wr-50)))}
+// Exact top K distinct champion sets per count state. For a given state future
+// contributions depend only on count, not the previous assignment or selected IDs.
+function oldOptimize(pool,locked,w,K=5){
+ const poolIds=new Set(pool.map(c=>c.id));if(locked.size>5||[...locked].some(id=>!poolIds.has(id)))return [];
+ let dp=new Map([[0,[{ids:[],assign:[],base:0,fit:0,wi:0,key:''}]]]);
+ const cmp=(a,b)=>b.base-a.base||b.fit-a.fit||a.key.localeCompare(b.key);
+ function insert(arr,x,compare){const same=arr.findIndex(y=>y.key===x.key);if(same>=0){if(compare(x,arr[same])>=0)return;arr.splice(same,1)}if(arr.length===K&&compare(x,arr[arr.length-1])>=0)return;arr.push(x);arr.sort(compare);if(arr.length>K)arr.pop()}
+ for(const c of pool.slice().sort((a,b)=>a.id-b.id)){
+  const must=locked.has(c.id),next=new Map();if(!must)for(const [key,arr] of dp)next.set(key,arr.slice());
+  for(const [key,arr] of dp){const st=STATE.get(key);if(st.n===5)continue;for(let r=0;r<5;r++){if(!eligible(c,r))continue;const nk=key+POW[r];let dest=next.get(nk);if(!dest){dest=[];next.set(nk,dest)}for(const t of arr){const ids=[...t.ids,c.id];const wi=winIndex(c);insert(dest,{ids,assign:[...t.assign,{id:c.id,r}],base:t.base+w*.55*c.fit[r]+(1-w)*wi,fit:t.fit+c.fit[r],wi:t.wi+wi,key:ids.join(',')},cmp)}}}
+  dp=next;
+ }
+ const final=[];const compare=(a,b)=>b.score-a.score||b.roleScore-a.roleScore||b.wi-a.wi||a.key.localeCompare(b.key);
+ for(const [key,arr] of dp){const st=STATE.get(key);if(st.n!==5)continue;const cv=coverage(st.counts);for(const t of arr){const roleScore=.55*t.fit/5+.45*cv;const score=w*roleScore+(1-w)*t.wi/5;insert(final,{...t,counts:st.counts,coverage:cv,roleScore,score,assign:t.assign.slice().sort((a,b)=>a.r-b.r||CH[b.id].fit[b.r]-CH[a.id].fit[a.r])},compare)}}return final;
+}
+
+let DATA={"patch":"26.23","date":"2026-12-04","total":204530,"champs":{"Kayle":{"wr":58.0,"games":13825,"estimated":false,"cls":"R"},"Gwen":{"wr":57.55,"games":6974,"estimated":true,"cls":"F"},"Xin Zhao":{"wr":56.5,"games":9817,"estimated":true,"cls":"F"},"Bel'Veth":{"wr":56.5,"games":8733,"estimated":true,"cls":"F"},"Nilah":{"wr":56.31,"games":4295,"estimated":true,"cls":"F"},"Master Yi":{"wr":55.86,"games":14583,"estimated":true,"cls":"F"},"Fiora":{"wr":55.81,"games":4459,"estimated":true,"cls":"F"},"Zaahen":{"wr":55.55,"games":6913,"estimated":true,"cls":"F"},"Sona":{"wr":54.76,"games":12565,"estimated":false,"cls":"S"},"Shyvana":{"wr":54.57,"games":8958,"estimated":true,"cls":"F"},"Sett":{"wr":54.39,"games":17446,"estimated":true,"cls":"F"},"Lillia":{"wr":54.21,"games":14890,"estimated":true,"cls":"F"},"Kassadin":{"wr":54.18,"games":9040,"estimated":true,"cls":"A"},"Rell":{"wr":54.17,"games":9613,"estimated":true,"cls":"T"},"Taric":{"wr":53.97,"games":4740,"estimated":false,"cls":"S"},"Ryze":{"wr":53.85,"games":13458,"estimated":true,"cls":"M"},"Rengar":{"wr":53.82,"games":10881,"estimated":true,"cls":"A"},"Viego":{"wr":53.82,"games":10676,"estimated":true,"cls":"F"},"Janna":{"wr":53.66,"games":11290,"estimated":true,"cls":"S"},"Tryndamere":{"wr":53.58,"games":6381,"estimated":true,"cls":"F"},"Ekko":{"wr":53.57,"games":12947,"estimated":true,"cls":"A"},"Ahri":{"wr":53.38,"games":18326,"estimated":true,"cls":"M"},"Galio":{"wr":53.23,"games":11863,"estimated":true,"cls":"T"},"Poppy":{"wr":53.18,"games":7547,"estimated":true,"cls":"T"},"Ambessa":{"wr":53.03,"games":7649,"estimated":true,"cls":"F"},"Dr. Mundo":{"wr":52.8,"games":15422,"estimated":true,"cls":"T"},"Viktor":{"wr":52.79,"games":13540,"estimated":true,"cls":"M"},"Yuumi":{"wr":52.77,"games":11004,"estimated":true,"cls":"S"},"Twisted Fate":{"wr":52.69,"games":17671,"estimated":true,"cls":"M"},"Tahm Kench":{"wr":52.5,"games":16240,"estimated":true,"cls":"T"},"Yunara":{"wr":52.45,"games":15237,"estimated":true,"cls":"R"},"Yasuo":{"wr":52.32,"games":13540,"estimated":true,"cls":"F"},"Alistar":{"wr":52.3,"games":12149,"estimated":true,"cls":"T"},"Rek'Sai":{"wr":52.13,"games":2127,"estimated":true,"cls":"F"},"Annie":{"wr":52.1,"games":9490,"estimated":true,"cls":"M"},"Trundle":{"wr":52.07,"games":9552,"estimated":true,"cls":"F"},"Gangplank":{"wr":52.05,"games":15074,"estimated":true,"cls":"F"},"Teemo":{"wr":51.94,"games":20371,"estimated":true,"cls":"R"},"Graves":{"wr":51.91,"games":15360,"estimated":true,"cls":"R"},"Ivern":{"wr":51.78,"games":5297,"estimated":true,"cls":"S"},"Volibear":{"wr":51.72,"games":13294,"estimated":true,"cls":"F"},"Milio":{"wr":51.7,"games":12558,"estimated":true,"cls":"S"},"Draven":{"wr":51.65,"games":11760,"estimated":true,"cls":"R"},"Xayah":{"wr":51.58,"games":12967,"estimated":true,"cls":"R"},"Aphelios":{"wr":51.53,"games":9531,"estimated":true,"cls":"R"},"Renata Glasc":{"wr":51.49,"games":9920,"estimated":true,"cls":"S"},"Nami":{"wr":51.47,"games":11535,"estimated":true,"cls":"S"},"Aurelion Sol":{"wr":51.44,"games":18040,"estimated":true,"cls":"M"},"Leona":{"wr":51.29,"games":13928,"estimated":true,"cls":"T"},"Aurora":{"wr":51.29,"games":9777,"estimated":true,"cls":"M"},"Kled":{"wr":51.29,"games":2373,"estimated":true,"cls":"F"},"Vladimir":{"wr":51.09,"games":9245,"estimated":true,"cls":"M"},"Syndra":{"wr":51.04,"games":12967,"estimated":true,"cls":"M"},"Morgana":{"wr":51.04,"games":21578,"estimated":true,"cls":"S"},"Evelynn":{"wr":50.97,"games":5011,"estimated":true,"cls":"A"},"Briar":{"wr":50.93,"games":6831,"estimated":true,"cls":"F"},"Sivir":{"wr":50.93,"games":13847,"estimated":true,"cls":"R"},"Vayne":{"wr":50.9,"games":19083,"estimated":true,"cls":"R"},"Pantheon":{"wr":50.87,"games":11515,"estimated":true,"cls":"F"},"Shen":{"wr":50.76,"games":10063,"estimated":true,"cls":"T"},"Maokai":{"wr":50.75,"games":14297,"estimated":true,"cls":"T"},"Heimerdinger":{"wr":50.73,"games":9817,"estimated":true,"cls":"M"},"Talon":{"wr":50.71,"games":8263,"estimated":true,"cls":"A"},"Kalista":{"wr":50.7,"games":8079,"estimated":true,"cls":"R"},"Azir":{"wr":50.67,"games":6688,"estimated":true,"cls":"M"},"Wukong":{"wr":50.62,"games":7670,"estimated":true,"cls":"F"},"Corki":{"wr":50.61,"games":10656,"estimated":true,"cls":"R"},"Thresh":{"wr":50.61,"games":17242,"estimated":true,"cls":"S"},"Hwei":{"wr":50.56,"games":12129,"estimated":true,"cls":"M"},"Jax":{"wr":50.54,"games":9858,"estimated":true,"cls":"F"},"Jinx":{"wr":50.48,"games":21292,"estimated":true,"cls":"R"},"Kayn":{"wr":50.37,"games":10002,"estimated":true,"cls":"F"},"Zed":{"wr":50.37,"games":16342,"estimated":true,"cls":"A"},"Fizz":{"wr":50.36,"games":11495,"estimated":true,"cls":"A"},"Rumble":{"wr":50.35,"games":7629,"estimated":true,"cls":"F"},"Smolder":{"wr":50.27,"games":21701,"estimated":true,"cls":"R"},"Sion":{"wr":50.24,"games":12251,"estimated":true,"cls":"T"},"Yone":{"wr":50.21,"games":13049,"estimated":true,"cls":"F"},"Soraka":{"wr":50.17,"games":11720,"estimated":true,"cls":"S"},"Seraphine":{"wr":50.17,"games":18817,"estimated":true,"cls":"S"},"Caitlyn":{"wr":50.15,"games":24585,"estimated":true,"cls":"R"},"Malzahar":{"wr":50.15,"games":17528,"estimated":true,"cls":"M"},"Bard":{"wr":50.08,"games":10554,"estimated":true,"cls":"S"},"Camille":{"wr":50.05,"games":3722,"estimated":true,"cls":"F"},"Darius":{"wr":50.0,"games":10063,"estimated":true,"cls":"F"},"Zyra":{"wr":49.98,"games":14685,"estimated":true,"cls":"M"},"Vel'Koz":{"wr":49.94,"games":17017,"estimated":true,"cls":"M"},"Veigar":{"wr":49.93,"games":18060,"estimated":true,"cls":"M"},"Singed":{"wr":49.93,"games":12354,"estimated":true,"cls":"T"},"Nautilus":{"wr":49.92,"games":13785,"estimated":true,"cls":"T"},"Twitch":{"wr":49.88,"games":19717,"estimated":true,"cls":"R"},"Swain":{"wr":49.73,"games":18387,"estimated":true,"cls":"M"},"Nasus":{"wr":49.71,"games":10002,"estimated":true,"cls":"F"},"Samira":{"wr":49.69,"games":10840,"estimated":true,"cls":"R"},"Olaf":{"wr":49.66,"games":5256,"estimated":true,"cls":"F"},"Zeri":{"wr":49.5,"games":7977,"estimated":true,"cls":"R"},"Taliyah":{"wr":49.5,"games":7772,"estimated":true,"cls":"M"},"Jhin":{"wr":49.5,"games":24585,"estimated":true,"cls":"R"},"Sylas":{"wr":49.47,"games":13581,"estimated":true,"cls":"M"},"Kog'Maw":{"wr":49.42,"games":14849,"estimated":true,"cls":"R"},"Zilean":{"wr":49.38,"games":12415,"estimated":true,"cls":"S"},"Katarina":{"wr":49.38,"games":15258,"estimated":true,"cls":"A"},"Tristana":{"wr":49.37,"games":16628,"estimated":true,"cls":"R"},"Orianna":{"wr":49.35,"games":12947,"estimated":true,"cls":"M"},"Vi":{"wr":49.35,"games":8447,"estimated":true,"cls":"F"},"Miss Fortune":{"wr":49.32,"games":24850,"estimated":true,"cls":"R"},"Xerath":{"wr":49.31,"games":16485,"estimated":true,"cls":"M"},"Vex":{"wr":49.3,"games":7036,"estimated":true,"cls":"M"},"Gragas":{"wr":49.26,"games":10104,"estimated":true,"cls":"F"},"Quinn":{"wr":49.25,"games":5747,"estimated":true,"cls":"R"},"Amumu":{"wr":49.19,"games":10554,"estimated":true,"cls":"T"},"Ornn":{"wr":49.13,"games":10513,"estimated":true,"cls":"T"},"Varus":{"wr":49.06,"games":17017,"estimated":true,"cls":"R"},"Irelia":{"wr":49.05,"games":6034,"estimated":true,"cls":"F"},"Rammus":{"wr":48.89,"games":6075,"estimated":true,"cls":"T"},"Brand":{"wr":48.89,"games":23419,"estimated":true,"cls":"M"},"Nocturne":{"wr":48.87,"games":5420,"estimated":true,"cls":"F"},"Lissandra":{"wr":48.85,"games":7833,"estimated":true,"cls":"M"},"Lucian":{"wr":48.78,"games":18183,"estimated":true,"cls":"R"},"Mel":{"wr":48.69,"games":15074,"estimated":true,"cls":"M"},"Rakan":{"wr":48.64,"games":6197,"estimated":true,"cls":"S"},"Lux":{"wr":48.56,"games":19614,"estimated":true,"cls":"M"},"Karthus":{"wr":48.52,"games":18817,"estimated":true,"cls":"M"},"Kindred":{"wr":48.48,"games":9020,"estimated":true,"cls":"R"},"Ziggs":{"wr":48.44,"games":13029,"estimated":true,"cls":"M"},"Warwick":{"wr":48.38,"games":6688,"estimated":true,"cls":"F"},"Pyke":{"wr":48.31,"games":15565,"estimated":true,"cls":"S"},"Riven":{"wr":48.26,"games":5338,"estimated":true,"cls":"F"},"Skarner":{"wr":48.25,"games":4459,"estimated":true,"cls":"T"},"Lulu":{"wr":48.19,"games":9347,"estimated":true,"cls":"S"},"Senna":{"wr":48.18,"games":23480,"estimated":true,"cls":"S"},"Elise":{"wr":48.15,"games":4602,"estimated":true,"cls":"A"},"Karma":{"wr":47.97,"games":13397,"estimated":true,"cls":"M"},"Sejuani":{"wr":47.93,"games":6177,"estimated":true,"cls":"T"},"Diana":{"wr":47.9,"games":7322,"estimated":true,"cls":"F"},"Akshan":{"wr":47.81,"games":9797,"estimated":true,"cls":"R"},"Kha'Zix":{"wr":47.76,"games":8508,"estimated":true,"cls":"A"},"Hecarim":{"wr":47.64,"games":8488,"estimated":true,"cls":"F"},"Gnar":{"wr":47.64,"games":6504,"estimated":true,"cls":"F"},"Braum":{"wr":47.61,"games":5931,"estimated":true,"cls":"T"},"Shaco":{"wr":47.47,"games":22212,"estimated":true,"cls":"A"},"Zac":{"wr":47.46,"games":6688,"estimated":true,"cls":"T"},"Zoe":{"wr":47.44,"games":9429,"estimated":true,"cls":"M"},"Illaoi":{"wr":47.32,"games":8058,"estimated":true,"cls":"F"},"Mordekaiser":{"wr":47.29,"games":11004,"estimated":true,"cls":"F"},"Udyr":{"wr":47.29,"games":8427,"estimated":true,"cls":"F"},"Renekton":{"wr":47.21,"games":5788,"estimated":true,"cls":"F"},"Fiddlesticks":{"wr":47.21,"games":11126,"estimated":true,"cls":"M"},"Jayce":{"wr":47.17,"games":11617,"estimated":true,"cls":"F"},"Cho'Gath":{"wr":47.17,"games":16792,"estimated":true,"cls":"T"},"Malphite":{"wr":47.08,"games":18510,"estimated":true,"cls":"T"},"Kai'Sa":{"wr":47.0,"games":23971,"estimated":true,"cls":"R"},"Cassiopeia":{"wr":46.84,"games":5318,"estimated":true,"cls":"M"},"Ezreal":{"wr":46.82,"games":24032,"estimated":true,"cls":"R"},"Nidalee":{"wr":46.76,"games":16628,"estimated":true,"cls":"A"},"Qiyana":{"wr":46.37,"games":8918,"estimated":true,"cls":"A"},"Locke":{"wr":46.09,"games":11904,"estimated":true,"cls":"A"},"Akali":{"wr":46.03,"games":10390,"estimated":true,"cls":"A"},"Naafiri":{"wr":45.99,"games":7118,"estimated":true,"cls":"A"},"Neeko":{"wr":45.84,"games":10124,"estimated":true,"cls":"M"},"Anivia":{"wr":45.68,"games":9470,"estimated":true,"cls":"M"},"Urgot":{"wr":45.56,"games":5543,"estimated":true,"cls":"F"},"Blitzcrank":{"wr":45.53,"games":19758,"estimated":true,"cls":"T"},"Yorick":{"wr":45.51,"games":4254,"estimated":true,"cls":"F"},"Nunu & Willump":{"wr":45.49,"games":9899,"estimated":true,"cls":"T"},"Jarvan IV":{"wr":45.45,"games":10983,"estimated":true,"cls":"F"},"Ashe":{"wr":45.26,"games":26323,"estimated":true,"cls":"R"},"Kennen":{"wr":45.21,"games":7056,"estimated":true,"cls":"M"},"Aatrox":{"wr":45.16,"games":6218,"estimated":true,"cls":"F"},"LeBlanc":{"wr":45.02,"games":9286,"estimated":true,"cls":"A"},"Garen":{"wr":44.65,"games":9940,"estimated":true,"cls":"F"},"Lee Sin":{"wr":44.21,"games":11147,"estimated":true,"cls":"F"},"K'Sante":{"wr":43.58,"games":4868,"estimated":true,"cls":"T"}},"comps":{"FMRSS":54.75,"FMRST":54.61,"FFMRS":54.39,"FFMSS":54.25,"FRRST":54.15,"FFFMS":53.99,"FFRSS":53.72,"RRSTT":53.53,"FFFMM":53.28,"AFMRS":53.12,"MRRRR":38.48,"AFFTT":41.01,"AMSTT":41.31,"AAFST":41.57,"MMMMR":41.57,"AMMMS":41.6,"FRRRR":42.34,"MMSST":42.84,"AMRRR":42.88,"MMRRR":43.26},"marg":{"F":[48.37,50.56,51.01,50.66,47.46,null],"S":[49.35,50.9,50.66,47.89,null,null],"R":[48.64,51.12,50.26,46.66,40.65,null],"M":[49.14,50.91,50.15,47.32,41.86,null],"T":[49.72,50.95,48.75,44.3,38.62,null],"A":[50.45,49.71,47.28,47.33,null,null]},"pairs":{"Kayle|Neeko":{"wr":65.47,"games":278,"estimated":true,"source":"Kayle"},"K'Sante|Kayle":{"wr":59.86,"games":147,"estimated":true,"source":"Kayle"},"Galio|Kayle":{"wr":69.17,"games":359,"estimated":true,"source":"Kayle"},"Kayle|Qiyana":{"wr":61.25,"games":241,"estimated":true,"source":"Kayle"},"Kassadin|Kayle":{"wr":68.95,"games":247,"estimated":true,"source":"Kayle"},"Draven|Kayle":{"wr":48.51,"games":303,"estimated":true,"source":"Kayle"},"Kayle|Xayah":{"wr":50.15,"games":339,"estimated":true,"source":"Kayle"},"Kalista|Kayle":{"wr":49.5,"games":202,"estimated":true,"source":"Kayle"},"Kayle|Urgot":{"wr":45.28,"games":159,"estimated":true,"source":"Kayle"},"Aurora|Kayle":{"wr":52.19,"games":252,"estimated":true,"source":"Kayle"},"Gwen|Sejuani":{"wr":70.89,"games":79,"estimated":true,"source":"Gwen"},"Gwen|Rakan":{"wr":68.18,"games":88,"estimated":true,"source":"Gwen"},"Gwen|Mordekaiser":{"wr":66.2,"games":142,"estimated":true,"source":"Gwen"},"Gwen|Quinn":{"wr":67.57,"games":74,"estimated":true,"source":"Gwen"},"Gwen|Nocturne":{"wr":65.17,"games":89,"estimated":true,"source":"Gwen"},"Gwen|Nilah":{"wr":50.79,"games":63,"estimated":true,"source":"Gwen"},"Gnar|Gwen":{"wr":45.57,"games":79,"estimated":true,"source":"Gwen"},"Gwen|Yunara":{"wr":51.05,"games":190,"estimated":true,"source":"Gwen"},"Gwen|Olaf":{"wr":48.72,"games":78,"estimated":true,"source":"Gwen"},"Gwen|Samira":{"wr":49.08,"games":163,"estimated":true,"source":"Gwen"},"Diana|Sona":{"wr":64.4,"games":191,"estimated":true,"source":"Sona"},"Rengar|Sona":{"wr":66.06,"games":274,"estimated":true,"source":"Sona"},"Riven|Sona":{"wr":60.47,"games":129,"estimated":true,"source":"Sona"},"Jayce|Sona":{"wr":58.41,"games":315,"estimated":true,"source":"Sona"},"Nilah|Sona":{"wr":67.39,"games":92,"estimated":true,"source":"Sona"},"Lulu|Sona":{"wr":43.04,"games":158,"estimated":true,"source":"Sona"},"Sona|Yorick":{"wr":41.49,"games":94,"estimated":true,"source":"Sona"},"Sona|Urgot":{"wr":41.89,"games":148,"estimated":true,"source":"Sona"},"K'Sante|Sona":{"wr":40.0,"games":106,"estimated":true,"source":"Sona"},"Kled|Sona":{"wr":48.05,"games":77,"estimated":true,"source":"Sona"},"Nocturne|Rell":{"wr":64.52,"games":93,"estimated":true,"source":"Rell"},"Ivern|Rell":{"wr":65.93,"games":91,"estimated":true,"source":"Rell"},"Cassiopeia|Rell":{"wr":60.42,"games":96,"estimated":true,"source":"Rell"},"Rell|Syndra":{"wr":64.15,"games":265,"estimated":true,"source":"Rell"},"Rell|Zeri":{"wr":61.31,"games":137,"estimated":true,"source":"Rell"},"Rell|Skarner":{"wr":33.87,"games":62,"estimated":true,"source":"Rell"},"Poppy|Rell":{"wr":46.02,"games":113,"estimated":true,"source":"Rell"},"Leona|Rell":{"wr":44.39,"games":223,"estimated":true,"source":"Rell"},"Galio|Rell":{"wr":47.77,"games":224,"estimated":true,"source":"Rell"},"Rell|Trundle":{"wr":48.41,"games":157,"estimated":true,"source":"Rell"},"Lissandra|Taric":{"wr":64.56,"games":79,"estimated":true,"source":"Taric"},"Rumble|Taric":{"wr":64.86,"games":74,"estimated":true,"source":"Taric"},"Irelia|Taric":{"wr":63.38,"games":71,"estimated":true,"source":"Taric"},"Singed|Taric":{"wr":64.05,"games":153,"estimated":true,"source":"Taric"},"Neeko|Taric":{"wr":59.77,"games":87,"estimated":true,"source":"Taric"},"Taric|Zeri":{"wr":40.24,"games":82,"estimated":true,"source":"Taric"},"Ekko|Taric":{"wr":46.88,"games":128,"estimated":true,"source":"Taric"},"Maokai|Taric":{"wr":44.7,"games":132,"estimated":true,"source":"Taric"},"Jayce|Taric":{"wr":41.35,"games":104,"estimated":true,"source":"Taric"},"Kayn|Taric":{"wr":44.71,"games":85,"estimated":true,"source":"Taric"}}};const CLASSN={A:'アサシン',F:'ファイター',M:'メイジ',R:'マークスマン',S:'サポート',T:'タンク'};const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function applyData(d){DATA=d;for(const c of CH){const x=d.champs[c.en];c.wr=x.wr;c.games=x.games;c.estimated=x.estimated!==false;c.cls=x.cls;} }
+applyData(DATA);
+const CLASSBASE={A:48.96,F:50.70,M:49.81,R:49.84,S:50.66,T:49.66};
+function shrunk(c){return 50+(c.wr-50)*c.games/(c.games+1000)}
+function classStats(team){const key=team.map(c=>c.cls).sort().join('');const obs=DATA.comps[key];let sum=0,n=0;for(const k of Object.keys(CLASSN)){const count=team.filter(c=>c.cls===k).length;const p=DATA.marg[k]?.[count];if(Number.isFinite(p)){sum+=p-50;n++}}return {key,obs,estimated:50+sum*.6,known:n};}
+function pairStats(team){let sum=0,found=[];for(let i=0;i<team.length;i++)for(let j=i+1;j<team.length;j++){const a=team[i],b=team[j],key=[a.en,b.en].sort().join('|'),p=DATA.pairs[key];if(!p)continue;const baseline=clamp(50+(a.wr-50)+(b.wr-50),0,100);const delta=p.wr-baseline;const adj=clamp(delta,-12,12)*p.games/(p.games+300);sum+=adj;found.push({...p,a:a.ja,b:b.ja,delta,adj});}return{found,index:clamp(50+5*sum/10,0,100)};}
+function bestAssignment(team){let best=null;const counts=[0,0,0,0,0],assign=[];function rec(i,fit){if(i===5){const cv=coverage(counts),roleScore=.55*fit/5+.45*cv;if(!best||roleScore>best.roleScore){best={assign:assign.map(x=>({...x})).sort((a,b)=>a.r-b.r),counts:counts.slice(),fit,coverage:cv,roleScore}}return;}const c=team[i];for(let r=0;r<5;r++)if(eligible(c,r)){counts[r]++;assign.push({id:c.id,r});rec(i+1,fit+c.fit[r]);assign.pop();counts[r]--;}}rec(0,0);return best;}
+let searchMode='';
+function optimize(pool,locked,w,K=5){const mandatory=pool.filter(c=>locked.has(c.id)),rest=pool.filter(c=>!locked.has(c.id));if(mandatory.length>5||pool.length<5)return[];const need=5-mandatory.length;let total=1;for(let i=0;i<need;i++)total*= (rest.length-i)/(i+1);let result=[];const add=team=>{const a=bestAssignment(team);if(!a)return;const cs=classStats(team),ps=pairStats(team);const individual=team.reduce((sum,c)=>sum+shrunk(c),0)/5;const wi=clamp(50+5*(individual-50),0,100);const classIndex=clamp(50+5*((Number.isFinite(cs.obs)?50+(cs.obs-50)*.7:cs.estimated)-50),0,100);const stat=.50*wi+.35*classIndex+.15*ps.index;const score=w*a.roleScore+(1-w)*stat;const ids=team.map(c=>c.id).sort((a,b)=>a-b);const t={...a,ids,key:ids.join(','),score,wi,cs,ps,individual,classIndex,stat};if(result.some(x=>x.key===t.key))return;if(result.length<K||score>result[result.length-1].score){result.push(t);result.sort((a,b)=>b.score-a.score||b.roleScore-a.roleScore||a.key.localeCompare(b.key));if(result.length>K)result.pop();}};
+ if(total<=150000){searchMode=`全探索 ${Math.round(total).toLocaleString()} 組`;const pick=mandatory.slice();function rec(start,left){if(!left){add(pick.slice());return}for(let i=start;i<=rest.length-left;i++){pick.push(rest[i]);rec(i+1,left-1);pick.pop()}}rec(0,need);}else{searchMode='候補多数：近似探索（旧モデルの上位候補を再評価）';const candidates=oldOptimize(pool,locked,w,30);for(const t of candidates)add(t.ids.map(id=>CH[id]));}return result;
+}
+
+const $=s=>document.getElementById(s),sel=new Set(),locked=new Set();let filter=-1,shown=[],last=[];const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s・･'’＝=＆&.\-ー]/g,'');const alias={'むんど':'ドクター・ムンド','tf':'ツイステッド・フェイト','シンジャオ':'シン・ジャオ','mf':'ミス・フォーチュン','ヌヌ':'ヌヌ＆ウィルンプ','カサンテ':'カ・サンテ','レナータ':'レナータ・グラスク'};function queryMatch(c,q){q=normalize(alias[q.toLowerCase()]||q);return normalize(c.ja).includes(q)||normalize(c.en).includes(q)}
+function list(){const q=$('search').value.trim();shown=CH.filter(c=>(filter===-1||c.fit[filter]>=70)&&queryMatch(c,q)).sort((a,b)=>q?(Number(normalize(b.ja)===normalize(q)||normalize(b.en)===normalize(q))-Number(normalize(a.ja)===normalize(q)||normalize(a.en)===normalize(q))||a.ja.localeCompare(b.ja,'ja')):a.ja.localeCompare(b.ja,'ja'));$('list').innerHTML=shown.map(c=>`<button class="champ ${sel.has(c.id)?'selected':''}" data-id="${c.id}"><span><b>${sel.has(c.id)?'✓ ':''}${c.ja}</b><span class="sub">　${ROLES[c.primary]}</span></span><span class="pct">${c.wr.toFixed(2)}%</span></button>`).join('')||'<div class="empty">該当するキャラがいない</div>';}
+function refresh(){list();$('count').textContent=`${sel.size} 体 / 173`; $('pool').innerHTML=[...sel].map(id=>`<span class="chip ${locked.has(id)?'locked':''}">${CH[id].ja}<button data-lock="${id}" class="${locked.has(id)?'lockon':''}" title="固定切り替え">${locked.has(id)?'固定中':'固定'}</button><button data-remove="${id}" aria-label="${CH[id].ja}を削除">×</button></span>`).join('')||'<span class="muted">候補なし</span>';calc()}
+function toggle(id){if(sel.has(id)){sel.delete(id);locked.delete(id)}else sel.add(id);refresh()}
+function calc(){const w=+$('weight').value;$('roleweight').textContent=w+'%';$('winweight').textContent=100-w+'%';if(sel.size<5){$('results').innerHTML=`<h2>04　推奨編成</h2><div class="empty">あと ${5-sel.size} 体以上選択してね。<br>5体以上で自動計算が始まる。</div>`;return}last=optimize([...sel].map(i=>CH[i]),locked,w/100);show(0)}
+function compLabel(counts){return counts.map((n,r)=>n?`${ROLES[r]}×${n}`:'').filter(Boolean).join(' / ')}
+function warnings(counts,assign){const [m,s,u,ap,ad]=counts, out=[];if(!m&&!s)out.push('前衛なし：遠距離からのポーク・迎撃を重視し、無理に突入しない');else if(!m)out.push(s>=2?'専任メイン前衛なし：サブ前衛同士で前線を交代':'専任メイン前衛なし・前衛1人：集中攻撃に注意');else if(m+s<2)out.push('前衛1人：集中攻撃に注意');if(!s&&m>=2)out.push('サブ前衛なし：継続火力と前線の交代を意識');if(!u)out.push('専任支援なし：回復・シールド・ピールが不足しやすい');if(!ap)out.push('専任APキャリーなし：魔法火力をビルドや兼任で補う');if(!ad)out.push('専任ADキャリーなし：物理・対タンク火力を補う');const low=assign.filter(x=>CH[x.id].fit[x.r]<70);if(low.length)out.push('限定的な適性：'+low.map(x=>CH[x.id].ja+'（'+ROLES[x.r]+'）').join('、'));return out}
+function show(index){const t=last[index];if(!t){$('results').innerHTML='<h2>04　推奨編成</h2><div class="warning">条件を満たす編成なし。固定を解除してね。</div>';return}const team=t.assign.map(x=>({...x,c:CH[x.id]}));const avg=team.reduce((s,x)=>s+x.c.wr,0)/5;const warns=warnings(t.counts,t.assign);const remainder=[...sel].filter(i=>!t.ids.includes(i)).map(i=>CH[i].ja);
+const slot=({c,r})=>`<div class="slot" style="--r:${COLORS[r]}"><div class="role">${ROLES[r]}</div><strong>${c.ja}${locked.has(c.id)?' 🔒':''}</strong><span class="pct">${c.wr.toFixed(2)}%</span><div class="bar"><i style="width:${c.fit[r]}%"></i></div><div class="fit">適性 ${c.fit[r]}/100 · ${c.estimated?"約":""}${c.games.toLocaleString()}試合</div></div>`;
+const line=(name,roles,empty)=>`<div class="lineup"><div class="lineup-label">${name}</div><div class="lineup-slots">${team.filter(x=>roles.includes(x.r)).map(slot).join('')||`<div class="absent">${empty}</div>`}</div></div>`;
+$('results').innerHTML=`<div class="row"><h2>04　推奨編成 #${index+1}</h2><span class="tag">${sel.size}体から編成・配置を最適化</span></div><div class="metrics"><div><small>編成スコア / 100</small><div class="score">${t.score.toFixed(1)}</div></div><div><small>個別勝率の平均</small><b>${avg.toFixed(2)}%</b></div><div><small>機能充足度 / 100</small><b>${t.coverage.toFixed(1)}</b></div></div><div class="score-explain">平均ロール適性 ${(t.fit/5).toFixed(1)} / 100 · ${searchMode} · 編成スコアは勝率ではない</div><h3 style="margin-top:16px">実測データの根拠</h3><div class="metrics"><div><small>公式6クラス構成の実測勝率</small><b>${Number.isFinite(t.cs.obs)?t.cs.obs.toFixed(2)+'%':'未公開'}</b></div><div><small>補正後の個別勝率平均</small><b>${t.individual.toFixed(2)}%</b></div><div><small>ペア統計の取得状況</small><b>${t.ps.found.length}/10</b></div></div><div class="foot">${[...new Set(t.cs.key)].map(k=>CLASSN[k]+'×'+[...t.cs.key].filter(x=>x===k).length).join(' / ')} · ${Number.isFinite(t.cs.obs)?'公開編成（500試合以上、正確な試合数は非公開）':'編成別勝率未公開：人数別統計を代替利用（実測の編成勝率ではない）'}</div><details open><summary>ペア相性の詳細（未取得は中立、少数試合は縮小補正）</summary>${t.ps.found.length?t.ps.found.map(p=>`<div class="row" style="margin:5px 0"><span>${p.a} × ${p.b}</span><span>${p.wr.toFixed(2)}% · ${p.estimated?'約':''}${p.games}試合 · 補正差 ${p.adj>=0?'+':''}${p.adj.toFixed(2)}pt</span></div>`).join(''):'<p class="foot">取得済みペアなし。相性の良し悪しは不明。</p>'}</details><h3 style="margin-top:16px">最適なロール編成</h3><div class="composition">${t.counts.map((n,r)=>`<span class="rolecount ${n?'':'zero'}" style="--r:${COLORS[r]}">${ROLES[r]} × ${n}</span>`).join('')}</div><h3>最適な配置（集団戦の基本位置）</h3><div class="formation"><div class="enemy">敵チーム側 ↑</div>${line('前衛',[0,1],'専任前衛なし')}${line('中衛・支援',[2],'専任支援なし')}${line('火力担当',[3,4],'専任火力なし')}<div class="foot" style="text-align:center;margin-top:8px">味方側 ↓　近接キャリーなどはスキル・射程に応じて移動</div></div>${warns.length?`<div class="warning"><b>この編成の注意点</b><ul style="padding-left:18px;margin:5px 0">${warns.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'<div class="tag">前衛・支援・AP・ADの機能をカバー</div>'}<p class="muted">ベンチ：${remainder.join('、')||'なし'}</p><button class="primary" id="copyteam">編成をコピー</button><p class="foot" id="copystatus">※平均勝率は5人の個別勝率の平均で、チームの実測勝率ではない。</p><h2 style="margin-top:20px">代替編成 TOP ${last.length}</h2>${last.map((a,i)=>`<div class="alternative" data-alt="${i}" role="button" tabindex="0"><div class="altrow"><b>${i+1}. ${i===index?'表示中':'編成を見る'}</b><span class="pct">${a.score.toFixed(1)} pt</span></div><div class="muted">${a.assign.map(x=>CH[x.id].ja).join(' / ')}</div><div class="altroles">${compLabel(a.counts)}</div></div>`).join('')}`;
+$('copyteam').onclick=async()=>{const text=compLabel(t.counts)+'\n'+team.map(({c,r})=>`${ROLES[r]}：${c.ja}`).join('\n');try{await navigator.clipboard.writeText(text);$('copystatus').textContent='コピーしたよ。'}catch{const a=document.createElement('textarea');a.value=text;$('results').append(a);a.select();try{if(!document.execCommand('copy'))throw Error();$('copystatus').textContent='コピーしたよ。';a.remove()}catch{$('copystatus').textContent='下のテキストを手動でコピーしてね。'}}}}
+function filters(){$('filters').innerHTML=['全体',...ROLES].map((r,i)=>`<button data-filter="${i-1}" class="${filter===i-1?'active':''}">${r}</button>`).join('')}
+$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;filters();list()};$('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)toggle(+b.dataset.id)};$('search').oninput=list;$('search').onkeydown=e=>{if(e.key==='Enter'&&shown.length){e.preventDefault();const c=shown.find(c=>!sel.has(c.id));if(c){sel.add(c.id);$('search').value='';refresh();$('search').focus()}}};$('pool').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.remove!==undefined){const id=+b.dataset.remove;sel.delete(id);locked.delete(id)}else if(b.dataset.lock!==undefined){const id=+b.dataset.lock;if(locked.has(id))locked.delete(id);else if(locked.size<5)locked.add(id);else{alert('固定は5体まで');return}}refresh()};$('reset').onclick=()=>{sel.clear();locked.clear();$('search').value='';refresh()};$('demo').onclick=()=>{sel.clear();locked.clear();['Rell','Xin Zhao','Sona','Kayle','Jinx','Gwen','Ahri','Taric','Poppy','Vayne','Lux','Master Yi'].forEach(n=>sel.add(CH.find(c=>c.en===n).id));refresh()};$('demofront').onclick=()=>{sel.clear();locked.clear();['Gwen','Lillia','Sona','Kayle','Jinx','Ahri','Vayne','Lux','Master Yi'].forEach(n=>sel.add(CH.find(c=>c.en===n).id));refresh()};$('weight').oninput=calc;document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>{$('weight').value=b.dataset.weight;calc()});$('results').onclick=e=>{const b=e.target.closest('[data-alt]');if(b)show(+b.dataset.alt)};$('results').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.alt!==undefined)show(+e.target.dataset.alt)};$('bulkadd').onclick=()=>{const missing=[];for(const n of $('bulk').value.split(/[,、，\n\t]+/).map(x=>x.trim()).filter(Boolean)){let c=CH.find(c=>normalize(c.ja)===normalize(alias[n.toLowerCase()]||n)||normalize(c.en)===normalize(n));if(!c){const a=CH.filter(c=>queryMatch(c,n));if(a.length===1)c=a[0]}if(c)sel.add(c.id);else missing.push(n)}$('bulkmsg').textContent=missing.length?'未追加（名前を確認）：'+missing.join('、'):'追加完了';refresh()};function validData(d){return d&&typeof d.patch==='string'&&/^\d{1,3}\.\d{1,3}$/.test(d.patch)&&typeof d.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Number.isFinite(d.total)&&d.total>0&&d.champs&&CH.every(c=>{const x=d.champs[c.en];return x&&Number.isFinite(x.wr)&&x.wr>=0&&x.wr<=100&&Number.isFinite(x.games)&&x.games>0&&Object.hasOwn(CLASSN,x.cls)})&&d.comps&&Object.entries(d.comps).every(([k,v])=>/^[AFMRST]{5}$/.test(k)&&Number.isFinite(v)&&v>=0&&v<=100)&&d.marg&&Object.keys(CLASSN).every(k=>Array.isArray(d.marg[k])&&d.marg[k].length===6&&d.marg[k].every(v=>v===null||Number.isFinite(v)&&v>=0&&v<=100))&&d.pairs&&Object.values(d.pairs).every(x=>x&&Number.isFinite(x.wr)&&x.wr>=0&&x.wr<=100&&Number.isFinite(x.games)&&x.games>0);}
+function renderData(){ $('datasetLabel').textContent=`PATCH ${DATA.patch} · ${DATA.date} / ${CH.length} CHAMPIONS / ${DATA.total.toLocaleString()} GAMES`; $('dataMsg').textContent=`編成 ${Object.keys(DATA.comps).length}件 / ペア ${Object.keys(DATA.pairs).length}件`; }
+$('importData').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const d=JSON.parse(await f.text());if(!validData(d))throw Error('形式不一致または未収録チャンピオンあり');applyData(d);try{localStorage.setItem("mayhemCompLabV3Data",JSON.stringify(d))}catch{}renderData();refresh();}catch(err){$('dataMsg').textContent='更新失敗：'+err.message;}};
+$('exportData').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='mayhem_stats_'+DATA.patch+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};try{const d=JSON.parse(localStorage.getItem("mayhemCompLabV3Data")||"null");if(validData(d))applyData(d)}catch{}renderData();filters();refresh();
+</script></body></html>
